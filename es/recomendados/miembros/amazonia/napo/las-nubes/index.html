@@ -151,27 +151,27 @@
       <a href="/es/recomendados/?region=amazonia&location=napo" data-analytics-event="internal_link_click" data-analytics-label="Napo" data-analytics-location="breadcrumb" data-analytics-page-type="member" data-analytics-region="amazonia">Napo</a>
       <span class="sep">/</span>
       <span aria-current="page">Cabañas Las Nubes</span>
-    </nav><section class="hero"><div class="heroCard"><h1>Las Nubes en el valle de Cosanga</h1><p class="lede">Organiza la estadía y los traslados a partir de la ubicación del alojamiento. Antes de reservar, confirma la cabaña, la llegada y las actividades que te interesan.</p><div class="ctaRow" aria-label="Acciones principales">
+    </nav><section class="hero"><div class="heroCard"><div class="heroTop"><span class="pill">Alojamiento</span></div><h1>Las Nubes en el valle de Cosanga</h1><p class="lede">Organiza la estadía y los traslados a partir de la ubicación del alojamiento. Antes de reservar, confirma la cabaña, la llegada y las actividades que te interesan.</p><div class="metaRow"><span class="pill">Napo</span><span class="pill">Valle de Cosanga</span><span class="pill">Bosque nublado</span></div><div class="ctaRow" aria-label="Acciones principales">
           <a id="ctaVisitWebsite" class="btn btnPrimary js-rec-action" href="https://www.lasnubes.ec" target="_blank" rel="noopener" data-action="visit_website" data-id="lodging_napo_0001" data-title="Cabañas Las Nubes" data-region="amazonia" data-location="napo" data-category="lodging" data-analytics-event="member_external_website_click" data-analytics-label="Visitar sitio" data-analytics-location="hero" data-analytics-page-type="member" data-analytics-member="Cabañas Las Nubes" data-analytics-region="amazonia">Visitar sitio</a>
           <a id="ctaWhatsApp" class="btn btnGhost js-rec-action" href="https://wa.me/593982875740" target="_blank" rel="noopener" data-action="whatsapp" data-id="lodging_napo_0001" data-title="Cabañas Las Nubes" data-region="amazonia" data-location="napo" data-category="lodging" data-analytics-event="member_whatsapp_click" data-analytics-label="WhatsApp" data-analytics-location="hero" data-analytics-page-type="member" data-analytics-member="Cabañas Las Nubes" data-analytics-region="amazonia">WhatsApp</a>
         </div></div><div class="heroMedia" aria-label="Cabañas Las Nubes carrusel de imágenes">
-        <div class="carousel" data-interval="2800" aria-label="Cabañas Las Nubes carrusel de fotos">
+        <div class="carousel" aria-label="Cabañas Las Nubes carrusel de fotos">
           <div class="carouselViewport" aria-label="Vista del carrusel">
             <div class="carouselTrack">
               <div class="carouselSlide">
                 <img src="/recommendations/members/amazon/napo/las-nubes/ee_partner_las_nubes_03.jpg" alt="Imagen del perfil de Las Nubes" loading="eager" decoding="async" />
                 <div class="phOverlay" aria-hidden="true"></div>
-
+                <div class="phLabel">Cabañas Las Nubes en el valle de Cosanga.</div>
               </div>
               <div class="carouselSlide">
                 <img src="/recommendations/members/amazon/napo/las-nubes/ee_partner_las_nubes_02.jpg" alt="Imagen del perfil de Las Nubes" loading="lazy" decoding="async" />
                 <div class="phOverlay" aria-hidden="true"></div>
-
+                <div class="phLabel">El entorno de Cabañas Las Nubes.</div>
               </div>
               <div class="carouselSlide">
                 <img src="/recommendations/members/amazon/napo/las-nubes/ee_partner_las_nubes_01.jpg" alt="Imagen del perfil de Las Nubes" loading="lazy" decoding="async" />
                 <div class="phOverlay" aria-hidden="true"></div>
-
+                <div class="phLabel">Una vista de la colección de fotos de Cabañas Las Nubes.</div>
               </div>
             </div>
           </div>
@@ -203,7 +203,7 @@
         var nextBtn = root.querySelector(".navBtn.next");
         var dotsWrap = root.querySelector(".dots");
         if(!viewport || !track || !slides.length) return;
-        var index = 0, intervalMs = Number(root.getAttribute("data-interval") || "2800"), timer = null, dots = [];
+        var index = 0, dots = [];
         function buildDots(){
           if(!dotsWrap) return;
           dotsWrap.innerHTML = "";
@@ -214,7 +214,7 @@
               b.type = "button";
               b.className = "dot" + (i2 === 0 ? " active" : "");
               b.setAttribute("aria-label", "Ir a la imagen " + (i2 + 1));
-              b.addEventListener("click", function(){ setIndex(i2); stop(); });
+              b.addEventListener("click", function(){ setIndex(i2); });
               dotsWrap.appendChild(b);
               dots.push(b);
             })(i);
@@ -227,17 +227,13 @@
         function setIndex(next){ index = (next < 0 ? slides.length - 1 : next >= slides.length ? 0 : next); update(); }
         function next(){ setIndex(index + 1); }
         function prev(){ setIndex(index - 1); }
-        function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-        function start(){ stop(); timer = setInterval(next, intervalMs); }
-        if(prevBtn) prevBtn.addEventListener("click", function(){ prev(); stop(); });
-        if(nextBtn) nextBtn.addEventListener("click", function(){ next(); stop(); });
-        root.addEventListener("mouseenter", stop);
-        root.addEventListener("mouseleave", start);
+        if(prevBtn) prevBtn.addEventListener("click", function(){ prev(); });
+        if(nextBtn) nextBtn.addEventListener("click", function(){ next(); });
         var startX = 0, isDown = false;
         viewport.addEventListener("pointerdown", function(e){ isDown = true; startX = e.clientX; try{ viewport.setPointerCapture(e.pointerId); }catch(_){} });
-        viewport.addEventListener("pointerup", function(e){ if(!isDown) return; isDown = false; var dx = e.clientX - startX; if(dx > 40){ prev(); stop(); } if(dx < -40){ next(); stop(); } });
+        viewport.addEventListener("pointerup", function(e){ if(!isDown) return; isDown = false; var dx = e.clientX - startX; if(dx > 40){ prev(); } if(dx < -40){ next(); } });
         viewport.addEventListener("pointercancel", function(){ isDown = false; });
-        buildDots(); update(); start();
+        buildDots(); update();
       }
       initCarousel(document.querySelector(".carousel"));
     })();
