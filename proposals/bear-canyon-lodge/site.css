@@ -50,7 +50,7 @@ header nav a:hover { text-decoration: underline; }
   align-items: center;
   position: relative;
   isolation: isolate;
-  padding: clamp(1rem, 2.7vw, 2.6rem) var(--section-inset) clamp(3.25rem, 6vw, 6rem);
+  padding: clamp(1rem, 2.7vw, 2.6rem) var(--section-inset) clamp(1.5rem, 2.7vw, 2.6rem);
   background: radial-gradient(ellipse at 14% 56%, #263d2e, #101e18 70%);
   color: var(--mist);
 }
@@ -64,17 +64,6 @@ header nav a:hover { text-decoration: underline; }
 .hero-portrait { height: 100%; border-radius: 1.6rem; }
 .hero-portrait img { height: 100%; object-position: 64% center; }
 .hero figure figcaption { position: absolute; left: .7rem; bottom: .7rem; padding: .3rem .65rem; background: #101e18ed; color: #fff; border-radius: 99px; font-size: .74rem; }
-.hero-tram {
-  position: absolute !important;
-  right: var(--section-inset);
-  bottom: 1rem;
-  width: clamp(11rem, 24vw, 21rem);
-  aspect-ratio: 1.72;
-  border: 4px solid var(--mist);
-  border-radius: 1rem;
-  box-shadow: 0 18px 46px #101e1866;
-}
-.hero-tram img { height: 100%; }
 .hero figure.hero-portrait figcaption { bottom: auto; top: .85rem; }
 .actions { margin-top: 1.65rem; }
 .button, .float {
@@ -95,22 +84,28 @@ header nav a:hover { text-decoration: underline; }
 .text-action { font-weight: 650; }
 
 .wrap { padding: clamp(3.1rem, 7vw, 6rem) var(--section-inset); }
-.feature-story, .lodge-feature, .identity {
+.tram-feature, .lodge-feature, .identity {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
   gap: clamp(1.6rem, 6vw, 6rem);
   align-items: center;
 }
-.feature-story { background: #f9f8f1; }
-.feature-story figure { position: relative; margin: 0; order: 2; }
-.feature-story figure img { aspect-ratio: 1.45; border-radius: 1.4rem; }
-.feature-story figcaption { margin-top: .55rem; color: #526357; font-size: .86rem; }
+.tram-feature {
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.45fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  background: #f9f8f1;
+}
+.tram-feature h2 { font-size: clamp(2.3rem, 4.4vw, 4.5rem); text-wrap: initial; }
+.tram-photo { margin: 0; }
+.tram-photo button { display: block; }
+.tram-photo img { width: 100%; height: auto; }
+.tram-photo button::after { right: 1rem; bottom: 1rem; width: 2.75rem; height: 2.75rem; }
 .lodge-feature { background: var(--pine); color: var(--mist); padding-inline: var(--section-inset); gap: clamp(1.6rem, 4vw, 4rem); }
 .lodge-feature img { height: 100%; min-height: 28rem; max-height: 39rem; object-position: center 66%; }
 .lodge-feature div { padding-block: 2.5rem; }
 .lodge-feature a { color: var(--ochre); }
 .gallery, .cards, .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.5rem); margin-top: 2rem; }
-.gallery { grid-template-columns: 1.15fr 1fr .82fr 1.1fr; }
+.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .scene { min-width: 0; }
 .scene button { position: relative; width: 100%; padding: 0; border: 0; overflow: hidden; border-radius: 1rem; background: var(--pine); }
 .scene button::after { content: "+"; position: absolute; bottom: .65rem; right: .65rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--mist); color: var(--pine); font-size: 1.25rem; }
@@ -203,9 +198,8 @@ dialog::backdrop { background: #14251ec9; }
   .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(16rem, 44svh); gap: 1.6rem; padding-top: 2.25rem; }
   .hero-copy { padding: 0; }
   .hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
-  .hero-tram { width: 44vw; bottom: .9rem; right: .7rem; }
   .hero-portrait img { object-position: 65% center; }
-  .feature-story, .lodge-feature, .booking-shell, .identity, .steps { grid-template-columns: 1fr; }
+  .tram-feature, .lodge-feature, .booking-shell, .identity, .steps { grid-template-columns: 1fr; }
   .market-intro, .market-grid { grid-template-columns: 1fr; }
   .market-intro > p:last-child { margin-top: 1rem; }
   .lodge-feature img { min-height: 0; max-height: 25rem; }
@@ -216,7 +210,6 @@ dialog::backdrop { background: #14251ec9; }
 }
 @media (max-width: 410px) {
   .cards { grid-template-columns: 1fr; }
-  .hero-tram figcaption { font-size: .66rem !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
