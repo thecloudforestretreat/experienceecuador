@@ -114,6 +114,28 @@
     safeStorageSet(STORAGE_LAST, last);
   }
 
+  // Preserve only known, public company context; never copy arbitrary query data.
+  var COMPANY_CONTEXT_KEY = "ee_company_context_v1";
+  var companyRoutes = {
+    "mindo-tours": ["/recommendations/members/andes/mindo/mindo-tours/", "/es/recomendados/miembros/andes/mindo/mindo-tours/"],
+    "choco-andino-tours": ["/recommendations/members/andes/choco-andino/choco-andino-tours/", "/es/recomendados/miembros/andes/choco-andino/choco-andino-tours/"],
+    "experience-the-amazon": ["/recommendations/members/amazon/experience-the-amazon/", "/es/recomendados/miembros/amazonia/experience-the-amazon/"]
+  };
+  var companyContext = null;
+  try {
+    var contextParams = new URLSearchParams(window.location.search);
+    var company = contextParams.get("ee_partner");
+    var profile = contextParams.get("ee_profile");
+    var contextLanguage = contextParams.get("ee_language");
+    if (companyRoutes[company] && companyRoutes[company].indexOf(profile) !== -1 && ["en", "es"].indexOf(contextLanguage) !== -1) {
+      companyContext = { partner_slug: company, referral_profile: "https://experienceecuador.com" + profile, referral_language: contextLanguage, captured_at: new Date().toISOString() };
+      sessionStorage.setItem(COMPANY_CONTEXT_KEY, JSON.stringify(companyContext));
+    } else {
+      var savedContext = JSON.parse(sessionStorage.getItem(COMPANY_CONTEXT_KEY) || "null");
+      if (savedContext && Date.now() - Date.parse(savedContext.captured_at) < MAX_AGE_MS && companyRoutes[savedContext.partner_slug] && companyRoutes[savedContext.partner_slug].some(function(path){return savedContext.referral_profile === "https://experienceecuador.com" + path;}) && ["en", "es"].indexOf(savedContext.referral_language) !== -1) companyContext = savedContext;
+    }
+  } catch (error) {}
+
   function payload() {
     var result = {
       first_touch_source: first.source || "",
@@ -138,6 +160,11 @@
       result["first_" + key] = first[key] || "";
       result["last_" + key] = last[key] || "";
     });
+    if (companyContext) {
+      result.partner_slug = companyContext.partner_slug;
+      result.referral_profile = companyContext.referral_profile;
+      result.referral_language = companyContext.referral_language;
+    }
     return result;
   }
 

@@ -8,19 +8,14 @@
     var debug=false;
     try{debug=new URLSearchParams(location.search).get('ee_analytics_debug')==='1'||sessionStorage.getItem('ee_analytics_debug')==='1';}catch(error){}
     if(!production&&!debug)return;
-    var payload=Object.assign({partner_slug:body.dataset.partnerSlug,partner_name:body.dataset.memberName,listing_id:body.dataset.listingId,listing_title:body.dataset.memberName,listing_region:body.dataset.region,listing_location:body.dataset.memberLocation,listing_category:'services',destination:body.dataset.memberLocation,page_path:location.pathname,page_language:document.documentElement.lang},extra||{});
+    var payload=Object.assign({partner_slug:body.dataset.partnerSlug,partner_name:body.dataset.memberName,listing_id:body.dataset.listingId,listing_title:body.dataset.memberName,listing_region:body.dataset.region,listing_location:body.dataset.memberLocation,listing_category:'services',destination:body.dataset.memberLocation,page_path:location.pathname,page_language:document.documentElement.lang},extra||{},{send_to:'G-3EDLVGV2HD'});
     if(!production)payload.debug_mode=true;
     window.dataLayer=window.dataLayer||[];
     window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
     window.gtag('event',event,payload);
   }
   track('listing_detail_view');
-  document.addEventListener('click',function(event){
-    var link=event.target.closest('[data-profile-action]');
-    if(!link)return;
-    var action=link.dataset.profileAction;
-    track(action==='whatsapp'?'partner_whatsapp_click':'partner_website_click',{cta_type:action,cta_location:link.dataset.analyticsLocation});
-  });
+  // Partner website/WhatsApp clicks are emitted once by the published GTM link-click tags.
   document.querySelectorAll('[data-tour-carousel]').forEach(function(carousel){
     var slides=Array.from(carousel.querySelectorAll('.carouselSlide'));
     var trackElement=carousel.querySelector('.carouselTrack');

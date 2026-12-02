@@ -69,7 +69,7 @@
     window.__eeAttributionLoading = true;
     var attributionScript = document.createElement("script");
     attributionScript.async = true;
-    attributionScript.src = "/assets/js/attribution.js?v=20261004au";
+    attributionScript.src = "/assets/js/attribution.js?v=20261202-company-context";
     document.head.appendChild(attributionScript);
   }
 

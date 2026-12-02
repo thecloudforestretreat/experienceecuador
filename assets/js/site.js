@@ -68,7 +68,7 @@
     window.__eeAttributionLoading=true;
     const attributionScript=document.createElement("script");
     attributionScript.async=true;
-    attributionScript.src="/assets/js/attribution.js?v=20261004au";
+    attributionScript.src="/assets/js/attribution.js?v=20261202-company-context";
     document.head.appendChild(attributionScript);
   }
   const ENDPOINT="https://script.google.com/macros/s/AKfycbw3VE2lIwy5cg_XqZmVVFBsA-dkXlLcDDiIRiPi6sW_8PWnP7yVdLLbh0xiV7I9tQXkqg/exec";
@@ -281,6 +281,17 @@
         ?"¡Gracias! Recibimos tu perfil y te responderemos personalmente."
         :"Thank you! We received your profile and will follow up personally.";
       push("form_submit_success",{form_name:"regional_trip_intake"});
+      // Confirmed submission only: never infer an inquiry from an outbound click.
+      if(payload.partner_slug && ANALYTICS_ENABLED && window.gtag){
+        const companyNames={"mindo-tours":"Mindo Tours","choco-andino-tours":"Chocó Andino Tours","experience-the-amazon":"Experience The Amazon"};
+        if(companyNames[payload.partner_slug]) window.gtag("event","partner_inquiry_submitted",{
+          send_to:"G-3EDLVGV2HD",partner_slug:payload.partner_slug,
+          partner_name:companyNames[payload.partner_slug],cta_type:"confirmed_form",
+          destination:document.body.dataset.region||"ecuador",page_path:location.pathname,
+          page_language:document.documentElement.lang,
+          ...(!IS_PRODUCTION&&ANALYTICS_ENABLED?{debug_mode:true}:{})
+        });
+      }
       push("trip_builder_submit",{form_name:"regional_trip_intake"});
       localStorage.removeItem(draftKey);
       form.reset();
