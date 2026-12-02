@@ -121,6 +121,7 @@
     "choco-andino-tours": ["/recommendations/members/andes/choco-andino/choco-andino-tours/", "/es/recomendados/miembros/andes/choco-andino/choco-andino-tours/"],
     "experience-the-amazon": ["/recommendations/members/amazon/experience-the-amazon/", "/es/recomendados/miembros/amazonia/experience-the-amazon/"]
   };
+  companyRoutes["bear-canyon-lodge"] = ["/recommendations/members/andes/pimampiro/bear-canyon-lodge/", "/es/recomendados/miembros/andes/pimampiro/bear-canyon-lodge/"];
   var companyContext = null;
   try {
     var contextParams = new URLSearchParams(window.location.search);

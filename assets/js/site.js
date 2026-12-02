@@ -283,7 +283,7 @@
       push("form_submit_success",{form_name:"regional_trip_intake"});
       // Confirmed submission only: never infer an inquiry from an outbound click.
       if(payload.partner_slug && ANALYTICS_ENABLED && window.gtag){
-        const companyNames={"mindo-tours":"Mindo Tours","choco-andino-tours":"Chocó Andino Tours","experience-the-amazon":"Experience The Amazon"};
+        const companyNames={"mindo-tours":"Mindo Tours","choco-andino-tours":"Chocó Andino Tours","experience-the-amazon":"Experience The Amazon","bear-canyon-lodge":"Bear Canyon Lodge"};
         if(companyNames[payload.partner_slug]) window.gtag("event","partner_inquiry_submitted",{
           send_to:"G-3EDLVGV2HD",partner_slug:payload.partner_slug,
           partner_name:companyNames[payload.partner_slug],cta_type:"confirmed_form",

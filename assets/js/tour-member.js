@@ -8,7 +8,7 @@
     var debug=false;
     try{debug=new URLSearchParams(location.search).get('ee_analytics_debug')==='1'||sessionStorage.getItem('ee_analytics_debug')==='1';}catch(error){}
     if(!production&&!debug)return;
-    var payload=Object.assign({partner_slug:body.dataset.partnerSlug,partner_name:body.dataset.memberName,listing_id:body.dataset.listingId,listing_title:body.dataset.memberName,listing_region:body.dataset.region,listing_location:body.dataset.memberLocation,listing_category:'services',destination:body.dataset.memberLocation,page_path:location.pathname,page_language:document.documentElement.lang},extra||{},{send_to:'G-3EDLVGV2HD'});
+    var payload=Object.assign({partner_slug:body.dataset.partnerSlug,partner_name:body.dataset.memberName,listing_id:body.dataset.listingId,listing_title:body.dataset.memberName,listing_region:body.dataset.region,listing_location:body.dataset.memberLocation,listing_category:body.dataset.memberCategory||'services',destination:body.dataset.memberLocation,page_path:location.pathname,page_language:document.documentElement.lang},extra||{},{send_to:'G-3EDLVGV2HD'});
     if(!production)payload.debug_mode=true;
     window.dataLayer=window.dataLayer||[];
     window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
