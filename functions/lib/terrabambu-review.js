@@ -54,8 +54,9 @@ export async function reviewTerrabambu({ request, env }, url) {
   if (base === root && (path === 'share.jpg' || /^media\/partners\/(?:experience-ecuador|mindo-bird-watching)\.png$/.test(path))) {
     return env.ASSETS.fetch(request);
   }
-  const { TERRABAMBU_CONTENT_KEY, TERRABAMBU_REVIEW_PASSWORD, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY } = env;
-  if (!TERRABAMBU_CONTENT_KEY || !TERRABAMBU_REVIEW_PASSWORD || !TURNSTILE_SITE_KEY || !TURNSTILE_SECRET_KEY) {
+  const { TERRABAMBU_CONTENT_KEY, TERRABAMBU_REVIEW_PASSWORD, TURNSTILE_SITE_KEY } = env;
+  const challengeSecret = env.TURNSTILE_SECRET || env.TURNSTILE_SECRET_KEY;
+  if (!TERRABAMBU_CONTENT_KEY || !TERRABAMBU_REVIEW_PASSWORD || !TURNSTILE_SITE_KEY || !challengeSecret) {
     return response('Review access is being configured.', 'text/plain', 503);
   }
   try {
@@ -72,7 +73,7 @@ export async function reviewTerrabambu({ request, env }, url) {
       const form = await request.formData();
       const supplied = await crypto.subtle.sign('HMAC', key, encoder.encode(TERRABAMBU_REVIEW_PASSWORD));
       const matches = await crypto.subtle.verify('HMAC', key, supplied, encoder.encode(String(form.get('password') || '')));
-      const verified = await verifiedChallenge(form.get('cf-turnstile-response'), TURNSTILE_SECRET_KEY, request);
+      const verified = await verifiedChallenge(form.get('cf-turnstile-response'), challengeSecret, request);
       if (!matches || !verified) return gate(url, base, TURNSTILE_SITE_KEY, true);
       const expires = String(now + lifetime);
       const signed = new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(expires)));
@@ -85,7 +86,7 @@ export async function reviewTerrabambu({ request, env }, url) {
     if (path === 'config' && request.method === 'GET') return response(JSON.stringify({turnstileSiteKey: TURNSTILE_SITE_KEY}), 'application/json');
     if (path === 'demo-inquiry' && request.method === 'POST') {
       const form = await request.formData();
-      const verified = await verifiedChallenge(form.get('cf-turnstile-response'), TURNSTILE_SECRET_KEY, request);
+      const verified = await verifiedChallenge(form.get('cf-turnstile-response'), challengeSecret, request);
       const complete = ['name', 'email', 'interest', 'message'].every(field => String(form.get(field) || '').trim());
       return response(JSON.stringify({ok: verified && complete, demo: true}), 'application/json', verified && complete ? 200 : 400);
     }
