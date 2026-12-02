@@ -183,3 +183,30 @@ dialog::backdrop { background: #131f19dc; }
   html { scroll-behavior: auto; }
   .preview-image img, .photo-button img { transition: none; }
 }
+
+.growth-value {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+  background: #ebe9de;
+  border-top: 2px solid var(--ochre);
+}
+.growth-value dl { margin: 0; }
+.growth-value dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: .25rem 1rem;
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+}
+.growth-value dt { font-weight: 700; }
+.growth-value dd { margin: 0; max-width: 65ch; color: var(--muted); }
+.sighting { margin-top: 1.5rem; padding: clamp(1rem, 2.5vw, 1.6rem); border-left: 2px solid var(--ochre); background: #ebe9de; }
+.sighting .eyebrow { margin-bottom: .55rem; }
+.sighting h3 { font: clamp(1.8rem, 3.4vw, 2.65rem)/1.05 var(--display); letter-spacing: -.025em; }
+.sighting p:not(.eyebrow) { margin-bottom: .7rem; }
+.trip-notes { border-top: 1px solid var(--line); }
+.trip-notes .accordion { max-width: 50rem; }
+
+@media (max-width: 640px) {
+  .growth-value dl > div { grid-template-columns: 1fr; }
+}
