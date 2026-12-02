@@ -637,7 +637,7 @@
               setSubmitting(false);
               eePartnerJoinEmit("form_submit_error", { form_name: "partner_join", error_message: "confirmation_timeout" });
               showErr(STR.confirmTimeout);
-            }, 12000);
+            }, 45000);
 
             const form = qs("#eeForm");
             if(form) form.submit();
@@ -646,6 +646,7 @@
 
         window.addEventListener("message", function(ev){
           if(!ev || !ev.data) return;
+          if(ev.origin !== "https://script.google.com" && !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(ev.origin || "")) return;
           if(ev.data.type !== "EE_ONBOARDING_RESULT") return;
 
           if(window.__eeSubmitTimer){
@@ -658,8 +659,8 @@
 
           if(payload.ok){
             eePartnerJoinEmit("form_submit_success", { form_name: "partner_join" });
-            showOk(STR.success);
             resetForm();
+            showOk(STR.success);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }else{
             eePartnerJoinEmit("form_submit_error", { form_name: "partner_join", error_message: payload.error || "submission_failed" });
