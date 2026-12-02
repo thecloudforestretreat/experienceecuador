@@ -24,11 +24,23 @@ for (const button of document.querySelectorAll('[data-photo]')) {
   });
 }
 
-for (const form of document.querySelectorAll('main form')) {
+for (const form of document.querySelectorAll('[data-inquiry]')) {
+  const intent = form.querySelector('[data-intent]');
+  const tripFields = form.querySelector('[data-trip-fields]');
+  const result = form.querySelector('[data-inquiry-result]');
+
+  function updateFields() {
+    const showTripFields = intent.value === 'stay' || intent.value === 'expedition';
+    tripFields.hidden = !showTripFields;
+    tripFields.disabled = !showTripFields;
+    result.textContent = '';
+  }
+
+  intent.addEventListener('change', updateFields);
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const status = form.querySelector('[data-done]');
-    status.textContent = status.dataset.done;
-    form.reset();
+    result.textContent = intent.selectedOptions[0].dataset.result;
   });
+  updateFields();
+  form.querySelector('button[type="submit"]').disabled = false;
 }

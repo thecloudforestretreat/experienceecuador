@@ -118,10 +118,22 @@ header nav a:hover { text-decoration: underline; }
 .scene p { color: #4c5c51; }
 .booking, .identity, .questions { background: var(--stone); }
 .booking { grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); align-items: start; }
-.forms, .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.forms form, .cards article { background: #faf9f3; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 2vw, 1.65rem); }
-.forms form { display: flex; flex-direction: column; align-items: stretch; }
-.forms button { margin-top: auto; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.inquiry, .cards article { background: #faf9f3; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 2vw, 1.65rem); }
+.inquiry fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.inquiry fieldset[hidden] { display: none; }
+.inquiry-note { font-size: .9rem; }
+.inquiry [role=status]:empty { margin: 0; }
+.inquiry [role=status]:not(:empty) { background: var(--stone); padding: .65rem .85rem; border-radius: .5rem; }
+.market { background: #f9f8f1; }
+.market-intro { display: grid; grid-template-columns: 1.55fr 1fr; align-items: end; column-gap: 2rem; }
+.market-intro .kicker { grid-column: 1 / -1; }
+.market-intro h2 { margin-bottom: 0; }
+.market-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.market-grid article { background: var(--stone); border-radius: 1rem; padding: clamp(1.2rem, 3vw, 2.1rem); }
+.market-grid p { margin-bottom: 0; }
+.market-grid .market-measure { color: var(--mist); background: var(--pine); }
+.market-measure h3 { color: var(--ochre); }
 label { display: block; font-weight: 650; margin-bottom: .7rem; }
 input, select, textarea { display: block; width: 100%; min-width: 0; margin-top: .2rem; padding: .5rem; color: var(--pine); background: #fff; border: 1px solid #8c9a8e; border-radius: .4rem; }
 form [role=status] { font-size: .88rem; margin: .7rem 0 0; }
@@ -154,7 +166,6 @@ dialog::backdrop { background: #14251ec9; }
 .bubble { background: #d8e8ce; border-radius: .7rem; padding: 1rem; }
 
 @media (max-width: 1080px) {
-  .forms { grid-template-columns: 1fr; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -167,6 +178,8 @@ dialog::backdrop { background: #14251ec9; }
   .hero-tram { width: 44vw; bottom: .9rem; right: .7rem; }
   .hero-portrait img { object-position: 65% center; }
   .feature-story, .lodge-feature, .booking, .identity, .steps { grid-template-columns: 1fr; }
+  .market-intro, .market-grid { grid-template-columns: 1fr; }
+  .market-intro > p:last-child { margin-top: 1rem; }
   .lodge-feature img { min-height: 0; max-height: 25rem; }
   .lodge-feature div { padding: 0 var(--gutter) 2.5rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
