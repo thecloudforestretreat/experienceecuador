@@ -122,6 +122,7 @@
     "experience-the-amazon": ["/recommendations/members/amazon/experience-the-amazon/", "/es/recomendados/miembros/amazonia/experience-the-amazon/"]
   };
   companyRoutes["bear-canyon-lodge"] = ["/recommendations/members/andes/pimampiro/bear-canyon-lodge/", "/es/recomendados/miembros/andes/pimampiro/bear-canyon-lodge/"];
+  companyRoutes["cafe-frajares"] = ["/recommendations/members/andes/choco-andino/nanegalito/cafe-frajares/", "/es/recomendados/miembros/choco-andino/nanegalito/cafe-frajares/"];
   var companyContext = null;
   try {
     var contextParams = new URLSearchParams(window.location.search);
