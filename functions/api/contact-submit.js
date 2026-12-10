@@ -1,3 +1,4 @@
+import {schema,createLead} from "../lib/referrals.mjs";
 /**
  * Cloudflare Pages Function: /api/contact-submit
  *
@@ -75,6 +76,8 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   const allowOrigin = env.ALLOW_ORIGIN || "https://experienceecuador.com";
+  if(request.headers.get("Origin")!==new URL(request.url).origin)return jsonResponse({ok:false},403,allowOrigin);
+  if(Number(request.headers.get("Content-Length")||0)>24000)return jsonResponse({ok:false},413,allowOrigin);
 
   if (!env.TURNSTILE_SECRET) {
     return jsonResponse({ ok: false, code: "missing_env", message: "TURNSTILE_SECRET is not set." }, 500, allowOrigin);
@@ -87,7 +90,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const ct = (request.headers.get("Content-Type") || "").toLowerCase();
     if (ct.includes("application/json")) {
-      payload = await request.json();
+      const raw=await request.text();if(raw.length>24000)return jsonResponse({ok:false},413,allowOrigin);payload=JSON.parse(raw);
     } else {
       const form = await request.formData();
       payload = Object.fromEntries(form.entries());
@@ -105,7 +108,7 @@ export async function onRequestPost({ request, env }) {
   const ua = request.headers.get("User-Agent") || "";
 
   const ver = await verifyTurnstile({ token, ip, secret: env.TURNSTILE_SECRET });
-  if (!ver || ver.success !== true) {
+  if (!ver || ver.success !== true || ver.hostname!==new URL(request.url).hostname) {
     return jsonResponse(
       {
         ok: false,
@@ -192,6 +195,13 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
+  if(gasJson && gasJson.ok === true) {
+    try {
+      await schema(env.EE_REFERRALS_DB);
+      const lead=await createLead(env.EE_REFERRALS_DB,{...payload,name:[forward.first_name,forward.last_name].filter(Boolean).join(" "),email:forward.email,phone:forward.phone,request:forward.notes||forward.interests,channel:"website_form",language:forward.language},"website","contact:"+(payload.reference||gasJson.inquiry_id||crypto.randomUUID()));
+      gasJson={...gasJson,reference:lead.reference,referral_saved:true};
+    } catch { gasJson={...gasJson,referral_saved:false}; }
+  }
   return jsonResponse(gasJson, 200, allowOrigin);
 }
 

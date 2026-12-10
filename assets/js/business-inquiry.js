@@ -102,6 +102,7 @@
     const fingerprint=JSON.stringify(fields.map(key=>payload[key] || ''));
     if (!submissionId || fingerprint!==lastFingerprint) {submissionId=crypto.randomUUID();lastFingerprint=fingerprint;}
     payload.submission_id=submissionId;
+    if(window.EEReferrals){await window.EEReferrals.ready;Object.assign(payload,window.EEAttribution?.decoratePayload?.(payload)||window.EEReferrals.formContext());}
     try {
       const response=await fetch('/api/business-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const result=await response.json();

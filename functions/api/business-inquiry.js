@@ -1,3 +1,4 @@
+import {schema,createLead} from '../lib/referrals.mjs';
 const SHEET_ID = '182aFZzuQA7Vicbh0GY5hdvicrp4caxKsYmRRfZ_BgTc';
 const TYPES = ['Learn more', 'Collaborate', 'Website review'];
 const PAGES = ['/explore/', '/es/explora/'];
@@ -47,6 +48,8 @@ export async function onRequest({request,env}) {
     const response=await fetch(env.BUSINESS_INQUIRY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,inquiry_id,submitted_at:new Date().toISOString(),form_language:'en',status:'New',turnstile_verified:true,sheet_id:SHEET_ID,gateway_secret:env.BUSINESS_INQUIRY_SECRET}),signal:AbortSignal.timeout(20000)});
     const result=await response.json();
     if(!response.ok || result.ok!==true || result.inquiry_id!==inquiry_id) throw new Error('Save failed');
-    return json({ok:true,inquiry_id});
+    let reference='',referral_saved=false;
+    if(fields.inquiry_type==='Learn more')try{await schema(env.EE_REFERRALS_DB);const lead=await createLead(env.EE_REFERRALS_DB,{...payload,name:fields.first_name+' '+fields.last_name,email:fields.email,request:[fields.experience,fields.message].filter(Boolean).join(' · '),travel_dates:fields.travel_dates,channel:'website_form',language:fields.source_page.startsWith('/es/')?'es':'en'},'website','explore:'+inquiry_id);reference=lead.reference;referral_saved=true;}catch{}
+    return json({ok:true,inquiry_id,reference,referral_saved});
   } catch {return json({ok:false,message:'Your inquiry could not be saved. Please try again.'},502);}
 }

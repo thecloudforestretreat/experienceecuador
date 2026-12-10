@@ -462,6 +462,7 @@
             if(!Object.prototype.hasOwnProperty.call(payload, k)) payload[k] = String(v || "").trim();
           });
           payload.turnstile_token = tsToken;
+          if(window.EEReferrals) Object.assign(payload,window.EEReferrals.formContext());
           payload.language = "es";
           payload.source = payload.source || "EE Contact ES";
           if(window.EEAttribution && window.EEAttribution.decoratePayload){
@@ -483,7 +484,7 @@
             return res.json().then(function(data){ return res.ok ? data : {ok:false, code:"http_error"}; });
           }).then(function(data){
             if(data && data.ok === true){
-              setStatus("success", "Enviado. Recibimos tu mensaje y te responderemos pronto.");
+              setStatus("success", "Enviado. Recibimos tu mensaje y te responderemos pronto." + (data.reference ? " Referencia: " + data.reference : ""));
               trackContactFormResult(true, "");
             }else{
               var publicMessage = publicErrorMessage(data, "Inténtalo nuevamente.");

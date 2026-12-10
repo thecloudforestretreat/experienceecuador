@@ -220,7 +220,9 @@
     try{
       const id=submissionId();
       const payload=values();
+      if (window.EEReferrals) await window.EEReferrals.ready;
       window.EEAttribution?.decoratePayload?.(payload);
+      if(window.EEReferrals && !payload.reference) Object.assign(payload,window.EEReferrals.formContext());
       payload.client_submission_id=id;
       payload.full_submission_json=JSON.stringify(payload);
       await fetch(ENDPOINT,{
@@ -240,7 +242,9 @@
       status.textContent=isSpanish
         ?"¡Gracias! Recibimos tu perfil y te responderemos personalmente."
         :"Thank you! We received your profile and will follow up personally.";
-      push("form_submit_success",{form_name:"regional_trip_intake"});
+      const referralResult=await window.EEReferrals?.confirmForm?.(payload);
+      if(referralResult?.reference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+referralResult.reference;
+      push("form_submit_success",{form_name:"regional_trip_intake",referral_capture:referralResult?.ok?"saved":"needs_review"});
       push("trip_builder_submit",{form_name:"regional_trip_intake"});
       localStorage.removeItem(draftKey);
       form.reset();

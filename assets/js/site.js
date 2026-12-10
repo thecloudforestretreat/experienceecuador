@@ -8,7 +8,7 @@
     if(query.get("ee_analytics_debug")==="0") sessionStorage.removeItem("ee_analytics_debug");
     analyticsDebug=analyticsDebug||sessionStorage.getItem("ee_analytics_debug")==="1";
   }catch(error){}
-  const ANALYTICS_ENABLED=IS_PRODUCTION||analyticsDebug;
+  const ANALYTICS_ENABLED=(IS_PRODUCTION||analyticsDebug)&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=="1";
   window.EE_ENV=Object.freeze({
     name:IS_PRODUCTION?"production":"staging",
     isProduction:IS_PRODUCTION,
@@ -264,7 +264,9 @@
     try{
       const id=submissionId();
       const payload=values();
+      if (window.EEReferrals) await window.EEReferrals.ready;
       window.EEAttribution?.decoratePayload?.(payload);
+      if(window.EEReferrals && !payload.reference) Object.assign(payload,window.EEReferrals.formContext());
       payload.client_submission_id=id;
       payload.full_submission_json=JSON.stringify(payload);
       await fetch(ENDPOINT,{
@@ -280,7 +282,9 @@
       status.textContent=isSpanish
         ?"¡Gracias! Recibimos tu perfil y te responderemos personalmente."
         :"Thank you! We received your profile and will follow up personally.";
-      push("form_submit_success",{form_name:"regional_trip_intake"});
+      const referralResult=await window.EEReferrals?.confirmForm?.(payload);
+      if(referralResult?.reference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+referralResult.reference;
+      push("form_submit_success",{form_name:"regional_trip_intake",referral_capture:referralResult?.ok?"saved":"needs_review"});
       // Confirmed submission only: never infer an inquiry from an outbound click.
       if(payload.partner_slug && ANALYTICS_ENABLED && window.gtag){
         const companyNames={"mindo-tours":"Mindo Tours","choco-andino-tours":"Chocó Andino Tours","experience-the-amazon":"Experience The Amazon","bear-canyon-lodge":"Bear Canyon Lodge","cafe-frajares":"Café Frajares"};

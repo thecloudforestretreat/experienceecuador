@@ -3,6 +3,7 @@
 
   if (window.EEAttribution) return;
 
+  var privacyMode = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
   var STORAGE_FIRST = "ee_attribution_first_v1";
   var STORAGE_LAST = "ee_attribution_last_v1";
   var MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -26,6 +27,7 @@
   };
 
   function safeStorageGet(key) {
+    if (privacyMode) return null;
     try {
       var value = JSON.parse(localStorage.getItem(key) || "null");
       if (!value || !value.captured_at) return null;
@@ -40,6 +42,7 @@
   }
 
   function safeStorageSet(key, value) {
+    if (privacyMode) return;
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {}
@@ -188,7 +191,7 @@
   }
 
   function decoratePayload(target) {
-    return Object.assign(target || {}, payload());
+    return Object.assign(target || {}, payload(), window.EEReferrals ? window.EEReferrals.formContext() : {});
   }
 
   function addFormFields(root) {
@@ -241,6 +244,11 @@
 
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(Object.assign({ event: "traffic_attribution" }, eventParameters()));
+
+  if (!window.__eeReferralsLoading) {
+    window.__eeReferralsLoading=true;
+    var referralsScript=document.createElement("script");referralsScript.src="/assets/js/referrals.js?v=20261210-referrals";referralsScript.async=true;document.head.appendChild(referralsScript);
+  }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeDocument);
   else initializeDocument();

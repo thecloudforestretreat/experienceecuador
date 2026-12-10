@@ -50,7 +50,7 @@
   // GTM LOADER
   (function(){
     var GTM_ID = "GTM-WJQXQR2H";
-    if (!window.EE_ENV.analyticsEnabled) return;
+    if (!window.EE_ENV.analyticsEnabled || navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
     if (window.__eeGtmLoaded) return;
     window.__eeGtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -69,7 +69,7 @@
     window.__eeAttributionLoading = true;
     var attributionScript = document.createElement("script");
     attributionScript.async = true;
-    attributionScript.src = "/assets/js/attribution.js?v=20261203-frajares-context";
+    attributionScript.src = "/assets/js/attribution.js?v=20261210-referrals";
     document.head.appendChild(attributionScript);
   }
 
