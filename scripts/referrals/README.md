@@ -1,6 +1,6 @@
 # Experience Ecuador guest referrals
 
-This is the guest referral pipeline, separate from partner recruitment and MBW bookings. A WhatsApp click creates a contact intent, not a guest or booking. Staff attach its `EE-<UUID>` reference after a real conversation. Accepted contact/regional/Explore “Learn more” forms create inquiries. Collaborate and Website review submissions stay in the existing business intake.
+This is the guest referral pipeline, separate from partner recruitment and MBW bookings. A WhatsApp click creates a contact intent, not a guest or booking. Staff attach its `EE-<UUID>` reference after a real conversation. Accepted contact “Trip Planning”/“Exploring”, regional and Explore “Learn more” forms create inquiries. Other contact categories remain in the existing contact intake for appropriate review. Collaborate and Website review submissions stay in the existing business intake.
 
 ## Storage and access
 

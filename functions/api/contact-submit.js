@@ -74,6 +74,8 @@ export async function onRequestGet({ env }) {
   );
 }
 
+export const isGuestContact = interests => ["Trip Planning","Exploring","Planificación de viaje","Exploración"].includes(String(interests||""));
+
 export async function onRequestPost({ request, env }) {
   const allowOrigin = env.ALLOW_ORIGIN || "https://experienceecuador.com";
   if(request.headers.get("Origin")!==new URL(request.url).origin)return jsonResponse({ok:false},403,allowOrigin);
@@ -195,7 +197,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  if(gasJson && gasJson.ok === true) {
+  if(gasJson && gasJson.ok === true && isGuestContact(forward.interests)) {
     try {
       await schema(env.EE_REFERRALS_DB);
       const lead=await createLead(env.EE_REFERRALS_DB,{...payload,name:[forward.first_name,forward.last_name].filter(Boolean).join(" "),email:forward.email,phone:forward.phone,request:forward.notes||forward.interests,channel:"website_form",language:forward.language},"website","contact:"+(payload.reference||gasJson.inquiry_id||crypto.randomUUID()));
