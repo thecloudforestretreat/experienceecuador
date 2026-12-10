@@ -218,21 +218,24 @@
     status.textContent=isSpanish?"Enviando tu perfil…":"Sending your profile…";
     submit.disabled=true;
     try{
-      const id=submissionId();
+      let id=submissionId();
       const payload=values();
       if (window.EEReferrals) await window.EEReferrals.ready;
       window.EEAttribution?.decoratePayload?.(payload);
       if(window.EEReferrals && !payload.reference) Object.assign(payload,window.EEReferrals.formContext());
+      window.EEReferrals?.prepareForm?.(form,payload);
+      id=payload.client_submission_id||id;
       payload.client_submission_id=id;
       payload.full_submission_json=JSON.stringify(payload);
-      await fetch(ENDPOINT,{
-        method:"POST",
-        mode:"no-cors",
-        headers:{"Content-Type":"text/plain"},
-        body:JSON.stringify(payload)
+      const submission=await fetch("/api/referrals/regional-submit",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
+      if(!submission.ok)throw new Error("The form gateway is temporarily unavailable. Please retry.");
+      const accepted=await submission.json();
+      if(accepted.reference)payload.reference=accepted.reference;
       const result=await waitForResult(id);
       if(!result.ok){
+        window.EEReferrals?.resetForm?.(form);
         const details=Array.isArray(result.errors)&&result.errors.length
           ?result.errors.join("; ")
           :result.message||"The form was not accepted.";
@@ -243,10 +246,12 @@
         ?"¡Gracias! Recibimos tu perfil y te responderemos personalmente."
         :"Thank you! We received your profile and will follow up personally.";
       const referralResult=await window.EEReferrals?.confirmForm?.(payload);
-      if(referralResult?.reference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+referralResult.reference;
+      const displayedReference=referralResult?.reference||payload.reference;
+      if(displayedReference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+displayedReference;
       push("form_submit_success",{form_name:"regional_trip_intake",referral_capture:referralResult?.ok?"saved":"needs_review"});
       push("trip_builder_submit",{form_name:"regional_trip_intake"});
       localStorage.removeItem(draftKey);
+      window.EEReferrals?.resetForm?.(form);
       form.reset();
     }catch(error){
       const detail=String(error?.message||error||"Unknown submission error");

@@ -566,6 +566,8 @@
       link.hidden = false;
       link.textContent = label;
       link.href = buildWhatsAppUrl(message);
+      link.dataset.messageKey = messageKey;
+      link.dataset.analyticsLocation = "global_whatsapp_widget";
       link.target = "_blank";
       link.rel = "noopener";
       link.addEventListener("click", function () {

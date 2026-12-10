@@ -39,7 +39,7 @@
     window.__eeSiteConfigLoading=true;
     const siteConfigScript=document.createElement("script");
     siteConfigScript.async=false;
-    siteConfigScript.src="/assets/js/site-config.js?v=20261107-whatsapp";
+    siteConfigScript.src="/assets/js/site-config.js?v=20261210-referrals-v2";
     siteConfigScript.addEventListener("load",()=>{window.__eeSiteConfigLoading=false;});
     siteConfigScript.addEventListener("error",()=>{window.__eeSiteConfigLoading=false;});
     document.head.appendChild(siteConfigScript);
@@ -68,7 +68,7 @@
     window.__eeAttributionLoading=true;
     const attributionScript=document.createElement("script");
     attributionScript.async=true;
-    attributionScript.src="/assets/js/attribution.js?v=20261210-referrals";
+    attributionScript.src="/assets/js/attribution.js?v=20261210-referrals-v2";
     document.head.appendChild(attributionScript);
   }
   const ENDPOINT="https://script.google.com/macros/s/AKfycbw3VE2lIwy5cg_XqZmVVFBsA-dkXlLcDDiIRiPi6sW_8PWnP7yVdLLbh0xiV7I9tQXkqg/exec";
@@ -262,28 +262,32 @@
     status.textContent=isSpanish?"Enviando tu perfil…":"Sending your profile…";
     submit.disabled=true;
     try{
-      const id=submissionId();
+      let id=submissionId();
       const payload=values();
       if (window.EEReferrals) await window.EEReferrals.ready;
       window.EEAttribution?.decoratePayload?.(payload);
       if(window.EEReferrals && !payload.reference) Object.assign(payload,window.EEReferrals.formContext());
+      window.EEReferrals?.prepareForm?.(form,payload);
+      id=payload.client_submission_id||id;
       payload.client_submission_id=id;
       payload.full_submission_json=JSON.stringify(payload);
-      await fetch(ENDPOINT,{
-        method:"POST",
-        mode:"no-cors",
-        headers:{"Content-Type":"text/plain"},
-        body:JSON.stringify(payload)
+      const submission=await fetch("/api/referrals/regional-submit",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
       });
+      if(!submission.ok)throw new Error("The form gateway is temporarily unavailable. Please retry.");
+      const accepted=await submission.json();
+      if(accepted.reference)payload.reference=accepted.reference;
       const result=await waitForResult(id);
       if(!result.ok){
+        window.EEReferrals?.resetForm?.(form);
         throw new Error(result.message||result.errors?.join("; ")||"The form was not accepted.");
       }
       status.textContent=isSpanish
         ?"¡Gracias! Recibimos tu perfil y te responderemos personalmente."
         :"Thank you! We received your profile and will follow up personally.";
       const referralResult=await window.EEReferrals?.confirmForm?.(payload);
-      if(referralResult?.reference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+referralResult.reference;
+      const displayedReference=referralResult?.reference||payload.reference;
+      if(displayedReference)status.textContent+=(isSpanish?" Referencia: ":" Reference: ")+displayedReference;
       push("form_submit_success",{form_name:"regional_trip_intake",referral_capture:referralResult?.ok?"saved":"needs_review"});
       // Confirmed submission only: never infer an inquiry from an outbound click.
       if(payload.partner_slug && ANALYTICS_ENABLED && window.gtag){
@@ -298,6 +302,7 @@
       }
       push("trip_builder_submit",{form_name:"regional_trip_intake"});
       localStorage.removeItem(draftKey);
+      window.EEReferrals?.resetForm?.(form);
       form.reset();
     }catch(error){
       status.textContent=isSpanish

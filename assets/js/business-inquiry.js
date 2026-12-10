@@ -103,12 +103,13 @@
     if (!submissionId || fingerprint!==lastFingerprint) {submissionId=crypto.randomUUID();lastFingerprint=fingerprint;}
     payload.submission_id=submissionId;
     if(window.EEReferrals){await window.EEReferrals.ready;Object.assign(payload,window.EEAttribution?.decoratePayload?.(payload)||window.EEReferrals.formContext());}
+    window.EEReferrals?.prepareForm?.(form,payload);
     try {
       const response=await fetch('/api/business-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const result=await response.json();
       if (!response.ok || result.ok !== true) throw new Error(result.message || 'Your inquiry could not be saved. Please try again.');
-      received=true; submissionId=''; lastFingerprint=''; form.reset(); updateFields();
-      setStatus('Thank you. Your inquiry has been received. Reference: '+result.inquiry_id);
+      received=true; window.EEReferrals?.resetForm?.(form); submissionId=''; lastFingerprint=''; form.reset(); updateFields();
+      setStatus('Thank you. Your inquiry has been received. Reference: '+(result.reference||result.inquiry_id));
       window.dataLayer?.push({event:'business_inquiry_success',inquiry_type:payload.inquiry_type,form_language:'en'});
     } catch(error) {submissionFailed=true; setStatus(error.message || 'Your inquiry could not be saved. Please try again.',true);}
     finally {

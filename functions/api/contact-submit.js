@@ -1,4 +1,4 @@
-import {schema,createLead} from "../lib/referrals.mjs";
+import {schema,createLead,REF,newReference} from "../lib/referrals.mjs";
 /**
  * Cloudflare Pages Function: /api/contact-submit
  *
@@ -123,7 +123,10 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
+  if(!REF.test(payload.reference||""))payload.reference=newReference();
   const forward = {
+    reference:payload.reference,
+    client_submission_id:String(payload.client_submission_id||payload.reference),
     first_name: String(payload.first_name || ""),
     last_name: String(payload.last_name || ""),
     email: String(payload.email || ""),
@@ -167,6 +170,13 @@ export async function onRequestPost({ request, env }) {
     current_page: String(payload.current_page || "")
   };
 
+  // A successful prior save is the receipt for a lost browser response; do not notify twice.
+  if(isGuestContact(forward.interests)&&env.EE_REFERRALS_DB)try{
+    await schema(env.EE_REFERRALS_DB);
+    const prior=await env.EE_REFERRALS_DB.prepare('SELECT reference FROM ee_referral_leads WHERE reference=?').bind(payload.reference).first();
+    if(prior)return jsonResponse({ok:true,reference:prior.reference,referral_saved:true,duplicate:true},200,allowOrigin);
+  }catch{}
+
   let gasJson = null;
   try {
     const gasResp = await fetch(env.GAS_CONTACT_URL, {
@@ -202,7 +212,7 @@ export async function onRequestPost({ request, env }) {
       await schema(env.EE_REFERRALS_DB);
       const lead=await createLead(env.EE_REFERRALS_DB,{...payload,name:[forward.first_name,forward.last_name].filter(Boolean).join(" "),email:forward.email,phone:forward.phone,request:forward.notes||forward.interests,channel:"website_form",language:forward.language},"website","contact:"+(payload.reference||gasJson.inquiry_id||crypto.randomUUID()));
       gasJson={...gasJson,reference:lead.reference,referral_saved:true};
-    } catch { gasJson={...gasJson,referral_saved:false}; }
+    } catch { gasJson={...gasJson,reference:payload.reference,referral_saved:false}; }
   }
   return jsonResponse(gasJson, 200, allowOrigin);
 }

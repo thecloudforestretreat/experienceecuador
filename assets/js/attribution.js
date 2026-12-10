@@ -247,7 +247,7 @@
 
   if (!window.__eeReferralsLoading) {
     window.__eeReferralsLoading=true;
-    var referralsScript=document.createElement("script");referralsScript.src="/assets/js/referrals.js?v=20261210-referrals";referralsScript.async=true;document.head.appendChild(referralsScript);
+    var referralsScript=document.createElement("script");referralsScript.src="/assets/js/referrals.js?v=20261210-referrals-v2";referralsScript.async=true;document.head.appendChild(referralsScript);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeDocument);
