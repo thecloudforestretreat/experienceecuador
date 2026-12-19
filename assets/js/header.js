@@ -69,7 +69,7 @@
     window.__eeAttributionLoading = true;
     var attributionScript = document.createElement("script");
     attributionScript.async = true;
-    attributionScript.src = "/assets/js/attribution.js?v=20261210-referrals-v2";
+    attributionScript.src = "/assets/js/attribution.js?v=20261219-origin-v1";
     document.head.appendChild(attributionScript);
   }
 
