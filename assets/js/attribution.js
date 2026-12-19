@@ -141,6 +141,33 @@
     }
   } catch (error) {}
 
+  // Separately preserve consented, client-reported acquisition from the sister site.
+  // This never overwrites EE first/last touch or asserts identity across domains.
+  var originTouch = null;
+  var originKey = "ee_origin_touch_v1";
+  if (!privacyMode) try {
+    var originParams = new URLSearchParams(location.search);
+    if (originParams.get("ee_origin_site") === "experiencetheamazon.com") {
+      var originAt = originParams.get("ee_origin_at");
+      var originAge = Date.now() - Date.parse(originAt);
+      if (Number.isFinite(originAge) && originAge >= 0 && originAge < MAX_AGE_MS) {
+        originTouch = { origin_site: "experiencetheamazon.com", origin_first_touch_at: originAt };
+        ["source", "medium", "campaign", "term", "content"].forEach(function (key) {
+          var value = String(originParams.get("ee_origin_" + key) || "").slice(0, 200);
+          originTouch["origin_first_touch_" + key] = value.includes("@") ? "" : value;
+        });
+        var landing = cleanLocation(originParams.get("ee_origin_landing_page"));
+        if (landing && ["experiencetheamazon.com", "www.experiencetheamazon.com"].includes(new URL(landing).hostname)) originTouch.origin_first_landing_page = landing;
+        var originRef = cleanLocation(originParams.get("ee_origin_referrer"));
+        if (originRef) originTouch.origin_first_referrer = new URL(originRef).origin;
+        sessionStorage.setItem(originKey, JSON.stringify({ data: originTouch, at: Date.now() }));
+      }
+    } else {
+      var savedOrigin = JSON.parse(sessionStorage.getItem(originKey) || "null");
+      if (savedOrigin && Date.now() - savedOrigin.at < 30 * 60 * 1000) originTouch = savedOrigin.data;
+    }
+  } catch (_) {}
+
   function payload() {
     var result = {
       first_touch_source: first.source || "",
@@ -170,6 +197,7 @@
       result.referral_profile = companyContext.referral_profile;
       result.referral_language = companyContext.referral_language;
     }
+    if (originTouch) Object.assign(result, originTouch);
     return result;
   }
 
