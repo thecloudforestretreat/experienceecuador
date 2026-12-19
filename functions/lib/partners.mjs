@@ -174,5 +174,16 @@ export const PARTNERS=[
       "https://experienceecuador.com/recommendations/members/andes/choco-andino/nanegalito/cafe-frajares/",
       "https://experienceecuador.com/es/recomendados/miembros/choco-andino/nanegalito/cafe-frajares/"
     ]
+  },
+  {
+    "id": "expedition_shiripuno_6d",
+    "slug": "shiripuno-waorani-expedition",
+    "name": "Shiripuno Waorani Expedition — 6 days",
+    "region": "amazon",
+    "location": "coca-shiripuno",
+    "profiles": [
+      "https://experienceecuador.com/tours/shiripuno-waorani-expedition/",
+      "https://experienceecuador.com/es/tours/expedicion-shiripuno-waorani/"
+    ]
   }
 ];
