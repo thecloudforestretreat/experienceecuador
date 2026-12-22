@@ -4,18 +4,13 @@
   --brand:#034ea2; --hero:#123568; --hero-text:#fff; --hero-muted:#d0deec;
   --accent:#f4b83f; --focus:#946100; --soft:#edf4fc; --track:#e5ebf1; --previous:#9caec3;
   --map-empty:#dce4ee; --map-stroke:#fff;
-  /* Public colors are darkened for contrast on light cards. Thresholds match Business Command. */
-  --positive-1:#28633e; --positive-2:#1b653b; --positive-3:#096b38; --positive-4:#006b35;
-  --negative-1:#97404e; --negative-2:#a43449; --negative-3:#ad2442; --negative-4:#b41137;
   margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,sans-serif;
 }
 .private .audience-report {
-  --ink:#edf5f0; --muted:#adbfbd; --paper:#0a1d27; --panel:#112d38; --line:#36505a;
-  --brand:#75d5bd; --hero:#174238; --hero-text:#f5f3e9; --hero-muted:#d0dece;
-  --focus:#f4b83f; --soft:#214837; --track:#29434f; --previous:#728b9d;
-  --map-empty:#344d5b; --map-stroke:#112d38;
-  --positive-1:#c6efd5; --positive-2:#a5e9c2; --positive-3:#7de2ac; --positive-4:#5ce8a3;
-  --negative-1:#ffd0d5; --negative-2:#ffb1bc; --negative-3:#ff93a4; --negative-4:#ff758f;
+  --ink:var(--admin-text); --muted:var(--admin-muted); --paper:var(--admin-bg); --panel:var(--admin-surface); --line:var(--admin-line);
+  --brand:var(--admin-cyan); --hero:var(--admin-surface); --hero-text:var(--admin-text); --hero-muted:var(--admin-muted);
+  --focus:var(--admin-cyan); --soft:var(--admin-surface); --track:var(--admin-line); --previous:var(--admin-muted);
+  --map-empty:var(--admin-line); --map-stroke:var(--admin-bg);
 }
 .public .audience-report { font-family:Inter,system-ui,sans-serif; }
 .public .audience-report h1,.public .audience-report h2,.public .audience-report h3 { font-family:Montserrat,Inter,sans-serif; }
@@ -59,25 +54,21 @@
 .audience-report .totals article { padding:24px 28px; background:var(--panel); border:1px solid var(--line); border-radius:16px; min-width:0; }
 .audience-report .totals article p { margin:0; font-size:14px; }
 .audience-report .totals strong { display:block; font-size:clamp(32px,4vw,48px); letter-spacing:-2px; font-variant-numeric:tabular-nums; }
-.audience-report [data-tone="positive"][data-level="1"] { --movement:var(--positive-1); }
-.audience-report [data-tone="positive"][data-level="2"] { --movement:var(--positive-2); }
-.audience-report [data-tone="positive"][data-level="3"] { --movement:var(--positive-3); }
-.audience-report [data-tone="positive"][data-level="4"] { --movement:var(--positive-4); }
-.audience-report [data-tone="negative"][data-level="1"] { --movement:var(--negative-1); }
-.audience-report [data-tone="negative"][data-level="2"] { --movement:var(--negative-2); }
-.audience-report [data-tone="negative"][data-level="3"] { --movement:var(--negative-3); }
-.audience-report [data-tone="negative"][data-level="4"] { --movement:var(--negative-4); }
-.audience-report [data-tone="neutral"],.audience-report [data-tone="unavailable"] { --movement:var(--ink); }
-.audience-report .totals strong,.audience-report .metric-change { color:var(--movement,var(--ink)); }
-.audience-report .metric-change { font-weight:750; font-variant-numeric:tabular-nums; }
+.audience-report .totals article,.audience-report .metrics {
+  --muted:var(--admin-muted); --line:var(--admin-line);
+  color:var(--admin-text); background:var(--admin-card); border-color:var(--admin-line); border-radius:10px;
+}
+.audience-report .totals strong,.audience-report .metrics dd { color:var(--admin-text); }
+.audience-report .metrics { padding:18px; border:1px solid var(--admin-line); }
+.audience-report .metric-change { font-variant-numeric:tabular-nums; }
 .audience-report .comparison { grid-column:1/-1; margin-top:14px; }
-.audience-report progress { display:block; width:100%; height:9px; margin:6px 0; border:0; border-radius:6px; overflow:hidden; accent-color:var(--movement,var(--brand)); background:var(--track); }
-.audience-report progress::-webkit-progress-bar { background:var(--track); }
-.audience-report progress::-webkit-progress-value { background:var(--movement,var(--brand)); }
-.audience-report progress::-moz-progress-bar { background:var(--movement,var(--brand)); }
-.audience-report progress.prior { accent-color:var(--previous); }
-.audience-report progress.prior::-webkit-progress-value { background:var(--previous); }
-.audience-report progress.prior::-moz-progress-bar { background:var(--previous); }
+.audience-report progress { display:block; width:100%; height:9px; margin:6px 0; border:0; border-radius:6px; overflow:hidden; accent-color:currentColor; background:var(--admin-line); color:var(--admin-text); }
+.audience-report progress::-webkit-progress-bar { background:var(--admin-line); }
+.audience-report progress::-webkit-progress-value { background:currentColor; }
+.audience-report progress::-moz-progress-bar { background:currentColor; }
+.audience-report progress.prior { accent-color:var(--admin-muted); color:var(--admin-muted); }
+.audience-report progress.prior::-webkit-progress-value { background:var(--admin-muted); }
+.audience-report progress.prior::-moz-progress-bar { background:var(--admin-muted); }
 .audience-report .method-note { font-size:13px; max-width:1000px; margin:20px 0 38px; }
 .audience-report .geography { padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--panel); margin:35px 0; }
 .audience-report .map-controls { display:flex; gap:22px; flex-wrap:wrap; }
@@ -116,7 +107,6 @@
 .audience-report .metrics dt { font-size:11px; color:var(--muted); }
 .audience-report .metrics dd { font-size:27px; margin:5px 0 0; font-weight:750; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
 .audience-report .metrics small { font-size:11px; }
-.audience-report .metrics dd { color:var(--movement,var(--ink)); }
 .audience-report .chips,.audience-report .links { display:flex; gap:8px; flex-wrap:wrap; }
 .audience-report .chips span { border:1px solid var(--line); padding:5px 9px; border-radius:7px; font-size:12px; }
 .audience-report .chips b { margin-left:6px; }
@@ -176,7 +166,7 @@ body[data-page-type="audience_report"]>.skip:focus { left:20px; top:10px; z-inde
 @media print {
   @page { size:A4; margin:12mm; }
   #siteHeader,#siteFooter { display:none; }
-  .audience-report,.private .audience-report { --ink:#123568; --muted:#536680; --paper:#fff; --panel:#fff; --line:#ccd4ca; --brand:#034ea2; --hero:#edf4fc; --hero-text:#123568; --hero-muted:#536680; --positive-1:#28633e; --positive-2:#1b653b; --positive-3:#096b38; --positive-4:#006b35; --negative-1:#97404e; --negative-2:#a43449; --negative-3:#ad2442; --negative-4:#b41137; font-size:11px; }
+  .audience-report,.private .audience-report { --ink:#123568; --muted:#536680; --paper:#fff; --panel:#fff; --line:#ccd4ca; --brand:#034ea2; --hero:#edf4fc; --hero-text:#123568; --hero-muted:#536680; font-size:11px; }
   .audience-report .report-toolbar,.audience-report .map-controls,.audience-report .view-controls label,.audience-report .explore-brand,.audience-report .audit { display:none; }
   .audience-report header,.audience-report main { padding:0; max-width:none; }
   .audience-report .hero { padding:15px 0; gap:20px; grid-template-columns:1.5fr 1fr; }
@@ -215,7 +205,7 @@ body[data-page-type="audience_report"]>.skip:focus { left:20px; top:10px; z-inde
   .audience-report footer { padding:15px 0; font-size:9px; }
   .audience-report .method-note { font-size:10px; margin-bottom:24px; }
   .audience-report .partner-value,.audience-report .brand,.audience-report .totals article,.audience-report .geography { break-inside:avoid; }
-  .audience-report progress { print-color-adjust:exact; }
+  .audience-report progress,.audience-report .totals article,.audience-report .metrics { print-color-adjust:exact; }
 }
 @media (prefers-reduced-motion:reduce) { .audience-report * { scroll-behavior:auto; } }
 @media print {
