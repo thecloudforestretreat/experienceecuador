@@ -1,0 +1,227 @@
+/* Audience reports: scoped design tokens, shared components, responsive and print views. */
+.audience-report {
+  --ink:#123568; --muted:#536680; --paper:#f3f6fa; --panel:#fff; --line:#d4dfed;
+  --brand:#034ea2; --hero:#123568; --hero-text:#fff; --hero-muted:#d0deec;
+  --accent:#f4b83f; --focus:#946100; --soft:#edf4fc; --track:#e5ebf1; --previous:#9caec3;
+  --map-empty:#dce4ee; --map-stroke:#fff;
+  margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,sans-serif;
+}
+.private .audience-report {
+  --ink:var(--admin-text); --muted:var(--admin-muted); --paper:var(--admin-bg); --panel:var(--admin-surface); --line:var(--admin-line);
+  --brand:var(--admin-cyan); --hero:var(--admin-surface); --hero-text:var(--admin-text); --hero-muted:var(--admin-muted);
+  --focus:var(--admin-cyan); --soft:var(--admin-surface); --track:var(--admin-line); --previous:var(--admin-muted);
+  --map-empty:var(--admin-line); --map-stroke:var(--admin-bg);
+}
+.public .audience-report { font-family:Inter,system-ui,sans-serif; }
+.public .audience-report h1,.public .audience-report h2,.public .audience-report h3 { font-family:Montserrat,Inter,sans-serif; }
+.audience-report * { box-sizing:border-box; }
+.audience-report [hidden] { display:none!important; }
+.audience-report a { color:inherit; text-underline-offset:4px; }
+.audience-report button,.audience-report select { font:inherit; }
+.audience-report button,.audience-report .button,.audience-report select { border:1px solid var(--line); border-radius:10px; padding:11px 16px; background:var(--panel); color:var(--ink); }
+.audience-report button,.audience-report .button { cursor:pointer; font-weight:650; }
+.audience-report a:focus-visible,.audience-report button:focus-visible,.audience-report select:focus-visible,.audience-report summary:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+.audience-report header,.audience-report main { width:100%; max-width:1320px; margin:auto; padding:28px 40px; }
+.audience-report header { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+.audience-report nav { display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+.audience-report nav a { font-size:14px; }
+.audience-report .wordmark { font-size:16px; font-weight:800; text-decoration:none; letter-spacing:-.5px; }
+.audience-report .wordmark small { font-size:10px; letter-spacing:2px; }
+.audience-report .hero { display:grid; grid-template-columns:1.7fr 1fr; gap:65px; padding:44px 0 38px; align-items:center; }
+.audience-report .eyebrow { font-size:11px; letter-spacing:2px; font-weight:800; color:var(--muted); }
+.audience-report h1 { white-space:pre-line; font-size:clamp(36px,4.4vw,62px); line-height:1.05; letter-spacing:-2px; margin:20px 0; }
+.audience-report h2 { font-size:28px; line-height:1.2; letter-spacing:-.8px; }
+.audience-report h3 { font-size:19px; line-height:1.25; }
+.audience-report h4 { font-size:13px; margin:22px 0 10px; }
+.audience-report .intro { font-size:19px; max-width:660px; color:var(--muted); }
+.audience-report .hero aside,.audience-report .cta { background:var(--hero); color:var(--hero-text); border-radius:20px; padding:32px; }
+.audience-report .hero aside .muted,.audience-report .hero aside small,.audience-report .cta .eyebrow { color:var(--hero-muted); }
+.audience-report .tag { display:inline-block; background:#ffffff14; padding:7px 12px; border-radius:30px; font-size:10px; letter-spacing:1.5px; }
+.audience-report small { display:block; font-size:12px; color:var(--muted); }
+.audience-report .fine,.audience-report .muted,.audience-report .method-note { color:var(--muted); }
+.audience-report .fine { font-size:12px; }
+.audience-report .partner-value { padding:28px; margin:12px 0 32px; background:var(--panel); border:1px solid var(--line); border-radius:20px; }
+.audience-report .partner-value h2 { margin:8px 0 22px; }
+.audience-report .value-grid,.audience-report .method-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.audience-report .value-grid h3 { font-size:17px; margin:0 0 10px; }
+.audience-report .value-grid p,.audience-report .method-grid p { font-size:14px; color:var(--muted); }
+.audience-report .view-controls { display:flex; justify-content:space-between; align-items:center; gap:24px; border-top:1px solid var(--line); padding:24px 0; }
+.audience-report .view-controls h2 { margin:6px 0; }
+.audience-report #view-status { font-size:13px; color:var(--muted); }
+.audience-report label { font-size:12px; color:var(--muted); }
+.audience-report select { display:block; margin-top:6px; max-width:100%; }
+.audience-report .totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.audience-report .totals article { padding:24px 28px; background:var(--panel); border:1px solid var(--line); border-radius:16px; min-width:0; }
+.audience-report .totals article p { margin:0; font-size:14px; }
+.audience-report .totals strong { display:block; font-size:clamp(32px,4vw,48px); letter-spacing:-2px; font-variant-numeric:tabular-nums; }
+.audience-report .totals article,.audience-report .metrics {
+  --muted:var(--admin-muted); --line:var(--admin-line);
+  color:var(--admin-text); background:var(--admin-card); border-color:var(--admin-line); border-radius:10px;
+}
+.audience-report .totals strong,.audience-report .metrics dd { color:var(--admin-text); }
+.audience-report .metrics { padding:18px; border:1px solid var(--admin-line); }
+.audience-report .metric-change { font-variant-numeric:tabular-nums; }
+.audience-report .comparison { grid-column:1/-1; margin-top:14px; }
+.audience-report progress { display:block; width:100%; height:9px; margin:6px 0; border:0; border-radius:6px; overflow:hidden; accent-color:currentColor; background:var(--admin-line); color:var(--admin-text); }
+.audience-report progress::-webkit-progress-bar { background:var(--admin-line); }
+.audience-report progress::-webkit-progress-value { background:currentColor; }
+.audience-report progress::-moz-progress-bar { background:currentColor; }
+.audience-report progress.prior { accent-color:var(--admin-muted); color:var(--admin-muted); }
+.audience-report progress.prior::-webkit-progress-value { background:var(--admin-muted); }
+.audience-report progress.prior::-moz-progress-bar { background:var(--admin-muted); }
+.audience-report .method-note { font-size:13px; max-width:1000px; margin:20px 0 38px; }
+.audience-report .geography { padding:28px; border:1px solid var(--line); border-radius:20px; background:var(--panel); margin:35px 0; }
+.audience-report .map-controls { display:flex; gap:22px; flex-wrap:wrap; }
+.audience-report .geography-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(220px,1fr); gap:28px; align-items:center; }
+.audience-report .audience-world { width:100%; height:auto; display:block; }
+.audience-report .audience-world path { fill:var(--map-empty); stroke:var(--map-stroke); stroke-width:.4; }
+.audience-report .audience-world path.recorded { fill:var(--brand); cursor:pointer; }
+.audience-report .audience-world path.recorded:focus,.audience-report .audience-world path.recorded:hover { fill:var(--accent); stroke:var(--ink); stroke-width:1.2; }
+.audience-report .market-ranking h3 { margin-top:0; }
+.audience-report .market-ranking ol { padding:0; list-style:none; }
+.audience-report .market-ranking button { width:100%; display:flex; justify-content:space-between; gap:12px; text-align:left; margin:5px 0; padding:8px 10px; font-size:12px; }
+.audience-report .country-detail { padding:20px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+.audience-report .country-detail h3 { margin-top:0; }
+.audience-report .country-detail ul,.audience-report #map-coverage { font-size:13px; }
+.audience-report .country-list { columns:4; column-gap:24px; font-size:13px; }
+.audience-report .country-list button { display:block; border:0; background:transparent; text-align:left; font-size:12px; padding:5px 0; }
+.audience-report .section-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; margin:25px 0; }
+.audience-report .section-heading h2 { margin:5px 0; }
+.audience-report .table-wrap { overflow:auto; }
+.audience-report table { width:100%; border-collapse:collapse; font-size:13px; }
+.audience-report th,.audience-report td { padding:14px; text-align:left; border-bottom:1px solid var(--line); }
+.audience-report caption { text-align:left; padding:16px; font-weight:650; font-size:13px; }
+.audience-report .network-comparison { margin:20px 0 30px; border:1px solid var(--line); border-radius:14px; }
+.audience-report .network-comparison button { font-size:12px; text-align:left; padding:8px; }
+.audience-report .network-comparison small { font-size:11px; }
+.audience-report .network-comparison a { font-size:12px; }
+.audience-report .network-comparison td { min-width:150px; }
+.audience-report .brands { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.audience-report .brand { border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:28px; min-width:0; }
+.audience-report .brand-title { display:flex; gap:16px; align-items:center; }
+.audience-report .brand-title img { border-radius:12px; object-fit:contain; background:white; padding:3px; flex:none; }
+.audience-report .brand-title h3 { margin:0 0 6px; }
+.audience-report .brand-title h3 a { text-decoration:none; }
+.audience-report .brand-title p { font-size:13px; margin:0; color:var(--muted); }
+.audience-report .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin:24px 0 18px; }
+.audience-report .metrics dt { font-size:11px; color:var(--muted); }
+.audience-report .metrics dd { font-size:27px; margin:5px 0 0; font-weight:750; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.audience-report .metrics small { font-size:11px; }
+.audience-report .chips,.audience-report .links { display:flex; gap:8px; flex-wrap:wrap; }
+.audience-report .chips span { border:1px solid var(--line); padding:5px 9px; border-radius:7px; font-size:12px; }
+.audience-report .chips b { margin-left:6px; }
+.audience-report .links a { font-size:12px; padding:4px 0; margin-right:9px; }
+.audience-report .trust { display:flex; gap:17px; align-items:center; padding:18px; background:var(--soft); border-radius:12px; margin-top:18px; }
+.audience-report .trust>strong { font-size:23px; white-space:nowrap; }
+.audience-report .trust a { font-size:13px; }
+.audience-report .trust small { font-size:11px; }
+.audience-report .reviews { margin-top:16px; }
+.audience-report .native { padding:15px; border:1px solid var(--line); border-radius:10px; font-size:13px; margin:10px 0; }
+.audience-report .social-snapshots { display:flex; gap:18px; flex-wrap:wrap; padding:14px 0; }
+.audience-report .social-snapshots>div { min-width:100px; }
+.audience-report .social-snapshots a { font-size:12px; }
+.audience-report .social-snapshots strong { display:block; font-size:25px; font-variant-numeric:tabular-nums; }
+.audience-report .social-snapshots small { font-size:11px; }
+.audience-report[data-view="network"] .brand-detail { display:none; }
+.audience-report[data-view="brand"] .brands { grid-template-columns:1fr; }
+.audience-report[data-view="brand"] .explore-brand { display:none; }
+.audience-report .explore-brand { font-size:13px; }
+.audience-report details { margin-top:16px; }
+.audience-report summary { cursor:pointer; font-size:13px; font-weight:650; }
+.audience-report .method { border-top:1px solid var(--line); margin-top:48px; padding-top:30px; }
+.audience-report .cta { margin:40px 0; padding:36px; text-align:center; }
+.audience-report .cta p { max-width:650px; margin:20px auto; }
+.audience-report .button { display:inline-block; background:var(--accent); color:#123568; border:none; text-decoration:none; }
+.audience-report .notice { padding:16px; background:#fff0ca; border-radius:12px; }
+.private .audience-report .notice { background:#5c4924; }
+.audience-report footer { padding:25px 0; color:var(--muted); font-size:12px; }
+.audience-report .audit { margin-top:45px; padding:30px; border:1px solid var(--line); border-radius:16px; }
+.audience-report pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:11px; }
+body[data-page-type="audience_report"]>.skip { position:absolute; left:-10000px; }
+body[data-page-type="audience_report"]>.skip:focus { left:20px; top:10px; z-index:99999; background:var(--panel,#fff); color:#123568; padding:10px; }
+@media screen and (max-width:760px) {
+  .audience-report header,.audience-report main { padding:20px; }
+  .audience-report header,.audience-report .section-heading { align-items:flex-start; flex-direction:column; }
+  .audience-report nav { gap:16px; }
+  .audience-report .hero { grid-template-columns:1fr; gap:20px; padding:28px 0; }
+  .audience-report h1 { letter-spacing:-1px; }
+  .audience-report .hero aside { padding:24px; }
+  .audience-report .view-controls { align-items:stretch; flex-direction:column; gap:12px; }
+  .audience-report .view-controls select { width:100%; }
+  .audience-report .totals,.audience-report .brands,.audience-report .value-grid,.audience-report .method-grid,.audience-report .geography-grid { grid-template-columns:1fr; }
+  .audience-report .totals article { display:grid; grid-template-columns:1fr 1fr; align-items:center; }
+  .audience-report .totals strong { text-align:right; }
+  .audience-report .totals small { grid-column:1/-1; }
+  .audience-report .comparison { margin-top:10px; }
+  .audience-report .brand { padding:22px; }
+  .audience-report .metrics dd { font-size:25px; }
+  .audience-report .geography,.audience-report .partner-value { padding:18px; }
+  .audience-report .geography-grid { gap:16px; }
+  .audience-report .country-detail { padding:14px; }
+  .audience-report .country-list { columns:2; }
+  .audience-report .network-comparison { max-width:100%; }
+  .audience-report .cta { padding:28px; }
+  .audience-report .audit { padding:20px; }
+}
+@media print {
+  @page { size:A4; margin:12mm; }
+  #siteHeader,#siteFooter { display:none; }
+  .audience-report,.private .audience-report { --ink:#123568; --muted:#536680; --paper:#fff; --panel:#fff; --line:#ccd4ca; --brand:#034ea2; --hero:#edf4fc; --hero-text:#123568; --hero-muted:#536680; font-size:11px; }
+  .audience-report .report-toolbar,.audience-report .map-controls,.audience-report .view-controls label,.audience-report .explore-brand,.audience-report .audit { display:none; }
+  .audience-report header,.audience-report main { padding:0; max-width:none; }
+  .audience-report .hero { padding:15px 0; gap:20px; grid-template-columns:1.5fr 1fr; }
+  .audience-report h1 { font-size:30px; }
+  .audience-report h2 { font-size:22px; }
+  .audience-report .intro { font-size:13px; }
+  .audience-report .hero aside { padding:18px; }
+  .audience-report .totals { grid-template-columns:repeat(3,1fr); gap:10px; }
+  .audience-report .totals article { display:block; padding:12px; }
+  .audience-report .totals article p { font-size:11px; }
+  .audience-report .totals strong { font-size:27px; }
+  .audience-report .totals small { font-size:9px; }
+  .audience-report .brands { grid-template-columns:1fr 1fr; gap:12px; }
+  .audience-report .brand { padding:14px; }
+  .audience-report .brand-title img { width:36px; height:36px; }
+  .audience-report .brand-title h3 { font-size:15px; }
+  .audience-report .brand-title p { font-size:11px; }
+  .audience-report .brand-detail { display:block!important; }
+  .audience-report .metrics { padding:10px 0; margin:15px 0; }
+  .audience-report .metrics dd { font-size:22px; }
+  .audience-report .metrics dt,.audience-report .metrics small { font-size:9px; }
+  .audience-report h4 { font-size:11px; margin:12px 0 6px; }
+  .audience-report .fine,.audience-report .social-snapshots small { font-size:9px; }
+  .audience-report .social-snapshots { gap:12px; padding:7px 0; }
+  .audience-report .social-snapshots strong { font-size:21px; }
+  .audience-report .trust { padding:12px; }
+  .audience-report .trust>strong { font-size:20px; }
+  .audience-report .geography-grid { grid-template-columns:2fr 1fr; }
+  .audience-report .audience-world { max-height:230px; }
+  .audience-report .country-list { columns:3; }
+  .audience-report .method { margin-top:24px; padding-top:18px; }
+  .audience-report .method-grid { grid-template-columns:repeat(3,1fr); gap:18px; }
+  .audience-report .method-grid h3 { font-size:14px; }
+  .audience-report .method-grid p { font-size:11px; }
+  .audience-report .cta { padding:22px; margin:20px 0; }
+  .audience-report footer { padding:15px 0; font-size:9px; }
+  .audience-report .method-note { font-size:10px; margin-bottom:24px; }
+  .audience-report .partner-value,.audience-report .brand,.audience-report .totals article,.audience-report .geography { break-inside:avoid; }
+  .audience-report progress,.audience-report .totals article,.audience-report .metrics { print-color-adjust:exact; }
+}
+@media (prefers-reduced-motion:reduce) { .audience-report * { scroll-behavior:auto; } }
+@media print {
+  .audience-report .table-wrap { overflow:visible; }
+  .audience-report .network-comparison table { table-layout:fixed; font-size:9px; }
+  .audience-report .network-comparison th,.audience-report .network-comparison td { min-width:0; padding:8px; overflow-wrap:anywhere; }
+  .audience-report .network-comparison button { border:0; padding:0; font-size:10px; background:transparent; }
+}
+
+/* Partner evidence uses the shared admin metric treatment. */
+.audience-report .partner-evidence { margin:30px 0; padding:clamp(18px,3vw,32px); border:1px solid var(--line); border-radius:20px; }
+.audience-report .partner-periods { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.audience-report .evidence-period { min-width:0; padding:20px; border-radius:16px; background:linear-gradient(135deg,#142738,#101d2a); color:#e7eff5; }
+.audience-report .evidence-period h3,.audience-report .evidence-period p,.audience-report .evidence-period dt,.audience-report .evidence-period dd { color:#e7eff5; }
+.audience-report .evidence-period .metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.audience-report .evidence-period .metrics dd { margin:4px 0 0; font-weight:800; }
+.audience-report #country-engagement td,.audience-report .destination-evidence td { font-variant-numeric:tabular-nums; }
+@media(max-width:680px) { .audience-report .partner-periods { grid-template-columns:1fr; } .audience-report .map-controls { flex-wrap:wrap; } }
+@media print { .audience-report .evidence-period { print-color-adjust:exact; } .audience-report .partner-periods { display:block; } }
