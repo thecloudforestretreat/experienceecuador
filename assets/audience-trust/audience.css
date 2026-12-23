@@ -254,14 +254,13 @@ body[data-page-type="audience_report"]>.skip:focus { left:20px; top:10px; z-inde
 .public .audience-report .report-toolbar{padding-block:18px}
 @media(max-width:600px){.public .audience-report main{padding-top:12px}.public .audience-report .hero h1{font-size:34px}.public .audience-report .view-controls{margin-top:12px}}
 
-/* Same solid foregrounds and light status surfaces used by the shared admin. */
-.audience-report .totals article{background:linear-gradient(135deg,var(--movement-soft,var(--admin-status-neutral-soft)),#fff);border-color:color-mix(in srgb,var(--movement-color) 24%,transparent);border-left:5px solid var(--movement-color);color:#071923}
-.audience-report .totals article p{color:#071923}
-.audience-report .totals article small{color:#53616a}
-.audience-report .totals progress{background:#dfe7db}
-.audience-report .totals progress::-webkit-progress-bar{background:#dfe7db}
-.audience-report .totals progress.prior{color:#64748b;accent-color:#64748b}
-.audience-report .totals progress.prior::-webkit-progress-value{background:#64748b}
-.audience-report .metrics{background:#fff;color:#071923;border-color:#d4dfed}
-.audience-report .metrics>div{padding:10px 12px;background:var(--movement-soft,#f1f5f9);border-left:3px solid var(--movement-color,#64748b);border-radius:6px}
-.audience-report .metrics dt,.audience-report .metrics small{color:#53616a}
+/* Match the reference TV card material. Main totals remain white; only change labels carry signed color. */
+.audience-report .totals article{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;border:1px solid #e5ffff4a;border-top-color:#f5ffff80;padding:24px 28px;background:linear-gradient(145deg,#f2ffff14,#081c273d 58%,#061a2399),#0e252b;backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 #f3ffff66,inset 1px 0 1px #ffffff24,0 8px 26px #0004;color:#f7faf5}
+.audience-report .totals article p{color:#edf4e9}
+.audience-report .totals article strong,.audience-report .metrics dd{color:#f7faf5}
+.audience-report .totals article small{color:#d5e4d7}
+.audience-report .totals article .metric-change{font-size:13px}
+.audience-report .metrics{background:linear-gradient(145deg,#f2ffff14,#081c273d 58%,#061a2399),#0e252b;border-color:#e5ffff4a;color:#f7faf5}
+.audience-report .metrics dt,.audience-report .metrics small{color:#d5e4d7}
+.audience-report .comparison{display:none}
+@media(max-width:600px){.audience-report .totals article{padding:20px}.audience-report .totals strong{font-size:36px}}
