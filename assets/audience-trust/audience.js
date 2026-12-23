@@ -1,5 +1,4 @@
 "use strict";
-document.getElementById('print-report')?.addEventListener('click',()=>window.print());
 document.querySelectorAll('[data-audience-cta]').forEach(a=>a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({...((window.EEAttribution?.getEventParameters?.())||{}),event:'primary_cta_click',page_type:'audience_report',page_language:document.documentElement.lang,page_path:location.pathname,cta_label:'partner_join',cta_location:'audience_report'});}));
 (function(){
  const root=document.querySelector('.audience-report'),source=document.getElementById('view-data');if(!root||!source)return;
